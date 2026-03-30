@@ -1,0 +1,52 @@
+.expense-item, .item-row {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0;
+    align-items: center;
+}
+
+.expense-description, .item-name {
+    flex: 3;
+}
+
+.expense-cost, .item-checkbox {
+    flex: 1;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 8px;
+}
+
+.total-cost {
+    font-weight: bold;
+    margin: 15px 0;
+    text-align: right;
+}
+
+.trip-details {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #eee;
+}
+
+.trip-section {
+    margin: 10px 0;
+}
+
+.section-title {
+    font-weight: bold;
+    color: #34495e;
+    margin-bottom: 8px;
+}
+
+.checklist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.used-checkbox {
+    transform: scale(1.2);
+}

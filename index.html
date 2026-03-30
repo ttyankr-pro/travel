@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelMemo — Дневник путешествий</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Планировщик путешествий</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .section { margin: 20px 0; }
+        .expense-item, .item-row { display: flex; gap: 10px; margin: 5px 0; align-items: center; }
+        input, textarea, select, button { padding: 8px; margin: 5px; }
+        .travel-card { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .actions button { margin: 0 5px; padding: 5px 10px; }
+        .empty-message { text-align: center; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>Планировщик путешествий</h1>
+
+    <!-- Форма добавления/редактирования поездки -->
+    <form id="travelForm">
+        <div class="section">
+            <label>Страна: <input type="text" id="country" required></label>
+            <label>Город: <input type="text" id="city" required></label>
+            <label>Дата: <input type="date" id="date" required></label>
+        </div>
+
+        <div class="section">
+            <label>Впечатления: <textarea id="note" rows="3"></textarea></label>
+            <label>Оценка:
+                <select id="rating" required>
+                    <option value="1">1 звезда</option>
+            <option value="2">2 звезды</option>
+            <option value="3">3 звезды</option>
+            <option value="4">4 звезды</option>
+            <option value="5">5 звёзд</option>
+        </select>
+            </label>
+        </div>
+
+        <!-- Расходы -->
+        <div class="section">
+            <h3>Расходы</h3>
+            <div id="expensesList"></div>
+            <button type="button" id="addExpense">+ Добавить расход</button>
+            <p>Общая стоимость: <span id="totalCost">0.00</span> руб.</p>
+        </div>
+
+        <!-- Список вещей -->
+        <div class="section">
+            <h3>Список вещей</h3>
+            <div id="itemsList"></div>
+            <button type="button" id="addItem">+ Добавить вещь</button>
+        </div>
+
+        <button type="submit">Добавить поездку</button>
+    </form>
+
+    <!-- Фильтры -->
+    <div class="section">
+        <label>Фильтр по локации: <input type="text" id="filterLocation"></label>
+        <label>Фильтр по оценке:
+            <select id="filterRating">
+                <option value="">Все</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </label>
+    </div>
+
+    <!-- Список поездок -->
+    <div id="travelList"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
